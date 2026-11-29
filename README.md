@@ -49,13 +49,13 @@ message: Text content of the SMS
 * Train and compare `MultinomialNB`, `BernoulliNB`, `GaussianNB`, `LinearSVC`, `LogisticRegression`, and `RandomForestClassifier` using Accuracy, Precision, Recall, and F1-Score.
 * Save the serialized model, TF-IDF vectorizer, and benchmark table (`model.pkl`, `vectorizer.pkl`, `model_comparison.pkl`), and test live inputs through the Streamlit app (`app.py`)
   
-## Results
+# Results
 
 * **Feature & EDA Takeaways:** Spam messages tend to be longer and contain significantly more digits than ham messages, and combining unigram + bigram TF-IDF features (`max_features=3500`) with character and digit counts gives classifiers stronger signals than word counts alone.
 * **Multi-Model Comparison:** Benchmarked `MultinomialNB` (`alpha=0.2`), `BernoulliNB`, `GaussianNB`, `LinearSVC`, `LogisticRegression`, and `RandomForestClassifier` across Accuracy, Precision, Recall, and F1-Score on a stratified 80/20 split.
 * **Selection & Trade-Offs:** Evaluated precision alongside accuracy and F1 so legitimate ham messages are not wrongly blocked, while keeping `MultinomialNB` (`alpha=0.2`) as a fast, lightweight choice for the Streamlit web app and noting how ensemble/linear models (`RandomForest`, `LinearSVC`, `BernoulliNB`) compare on test metrics[cite: 1, 2, 3, 35, 36, 37].
 
-##  How to Use It
+# How to Use It
 
 ### Required Tools & Libraries
 * **Python 3** (3.10+ recommended)
