@@ -2,19 +2,15 @@
 This project builds and evaluates a machine learning model to classify SMS messages as Spam or Ham (legitimate). It demonstrates data preprocessing, exploratory data analysis (EDA), feature extraction, and model building using natural language processing (NLP) techniques.
 
 # 📜 Project Overview
-Objective: Detect spam messages in SMS text data.
 
-Approach:
+**Objective:** Classify SMS and email messages as **Spam** or **Ham** (legitimate) using NLP and machine learning.
 
-Data Cleaning and Preprocessing
-
-Exploratory Data Analysis (EDA)
-
-Text Vectorization using TF-IDF
-
-Model Building using various Machine Learning algorithms
-
-Model Evaluation and Comparison
+**Approach:**
+* Data Cleaning and Deduplication
+* Exploratory Data Analysis (EDA)
+* Text Preprocessing and Feature Engineering (TF-IDF with unigrams & bigrams, plus character and digit counts)
+* Model Building and Benchmarking across Multiple ML Algorithms
+* Interactive Testing with a Streamlit Web App
 
 # 🛠️ Technologies Used
 Python 3
