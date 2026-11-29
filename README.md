@@ -1,7 +1,7 @@
 # SMS-Email-Spam-Detection
 This project builds and evaluates a machine learning model to classify SMS messages as Spam or Ham (legitimate). It demonstrates data preprocessing, exploratory data analysis (EDA), feature extraction, and model building using natural language processing (NLP) techniques.
 
-# 📜 Project Overview
+# Project Overview
 
 **Objective:** Classify SMS and email messages as **Spam** or **Ham** (legitimate) using NLP and machine learning.
 
@@ -12,34 +12,16 @@ This project builds and evaluates a machine learning model to classify SMS messa
 * Model Building and Benchmarking across Multiple ML Algorithms
 * Interactive Testing with a Streamlit Web App
 
-# 🛠️ Technologies Used
-Python 3
+# Technologies Used
 
-Libraries:
+* **Language:** Python 3
+* **Data & Numerical Processing:** `pandas`, `numpy`, `scipy`
+* **NLP & Feature Extraction:** `nltk` (tokenization, stopwords, Porter Stemming), `scikit-learn` (`TfidfVectorizer`, `LabelEncoder`, `train_test_split`)
+* **Visualization:** `matplotlib`, `seaborn`, `wordcloud`
+* **Models Evaluated:** Naive Bayes (`MultinomialNB`, `BernoulliNB`, `GaussianNB`), `LinearSVC`, `LogisticRegression`, and `RandomForestClassifier`
+* **Web UI & Serialization:** `streamlit`, `pickle`
 
-pandas
-
-numpy
-
-matplotlib
-
-seaborn
-
-scikit-learn
-
-nltk (Natural Language Toolkit)
-
-Algorithms:
-
-Naive Bayes Classifier
-
-Support Vector Machine (SVM)
-
-Logistic Regression
-
-Random Forest Classifier
-
-# 📂 Dataset
+# Dataset
 Source: UCI Machine Learning Repository - SMS Spam Collection
 
 Description: The dataset contains 5,572 SMS messages tagged as either 'ham' (legitimate) or 'spam'.
@@ -50,49 +32,31 @@ label: 'ham' or 'spam'
 
 message: Text content of the SMS
 
-# 🔥 Key Steps
-1. Data Loading and Exploration
-Load the dataset using pandas.
+# Key Steps
+### 1. Data Loading and Cleaning
+* Load `spam.csv` with `pandas` and drop unused columns (`Unnamed: 2`, `Unnamed: 3`, `Unnamed: 4`).
+* Rename columns to `target` and `text`, encode labels (`ham` → `0`, `spam` → `1`), and remove duplicate messages.
 
-Check for missing values and perform basic statistics.
+### 2. Exploratory Data Analysis (EDA)
+* Check class balance (`ham` vs. `spam`) and correlation across numeric features.
+* Compare character count, word count, sentence count, and digit count distributions using summary statistics, histograms, heatmaps, and word clouds.
 
-Visualize class distributions.
+### 3. Text Preprocessing and Feature Engineering
+* Normalize text by lowercasing, tokenizing with `nltk`, filtering to alphanumeric tokens, removing stopwords and punctuation, and applying Porter Stemming.
+* Split the data using a stratified 80/20 train-test split, extract unigram and bigram TF-IDF features (`ngram_range=(1, 2)`, `max_features=3500`), and stack scaled character and digit count features.
 
-2. Data Preprocessing
-Lowercasing text
+### 4. Model Building, Benchmarking, and UI Testing
+* Train and compare `MultinomialNB`, `BernoulliNB`, `GaussianNB`, `LinearSVC`, `LogisticRegression`, and `RandomForestClassifier` using Accuracy, Precision, Recall, and F1-Score.
+* Save the serialized model, TF-IDF vectorizer, and benchmark table (`model.pkl`, `vectorizer.pkl`, `model_comparison.pkl`), and test live inputs through the Streamlit app (`app.py`)
+  
+## Results
 
-Removing punctuation and special characters
+* **Feature & EDA Takeaways:** Spam messages tend to be longer and contain significantly more digits than ham messages, and combining unigram + bigram TF-IDF features (`max_features=3500`) with character and digit counts gives classifiers stronger signals than word counts alone.
+* **Multi-Model Comparison:** Benchmarked `MultinomialNB` (`alpha=0.2`), `BernoulliNB`, `GaussianNB`, `LinearSVC`, `LogisticRegression`, and `RandomForestClassifier` across Accuracy, Precision, Recall, and F1-Score on a stratified 80/20 split.
+* **Selection & Trade-Offs:** Evaluated precision alongside accuracy and F1 so legitimate ham messages are not wrongly blocked, while keeping `MultinomialNB` (`alpha=0.2`) as a fast, lightweight choice for the Streamlit web app and noting how ensemble/linear models (`RandomForest`, `LinearSVC`, `BernoulliNB`) compare on test metrics[cite: 1, 2, 3, 35, 36, 37].
 
-Tokenization
+##  How to Use It
 
-Stopwords removal
-
-Stemming using NLTK
-
-3. Feature Engineering
-Text data transformed into numerical features using TF-IDF Vectorization.
-
-4. Model Building and Evaluation
-Split data into training and testing sets (e.g., 80/20 split).
-
-Train multiple models and compare performance using:
-
-Accuracy
-
-Precision
-
-Recall
-
-F1-Score
-
-Confusion matrix and ROC-AUC score for deeper insights.
-
-5. Conclusion
-The best-performing model is identified based on evaluation metrics.
-
-Possible future improvements like hyperparameter tuning and deep learning models are suggested.
-
-# 📈 Results
-Achieved high accuracy in distinguishing between spam and ham messages.
-
-Models like Multinomial Naive Bayes and SVM showed strong performances due to their suitability for text classification.
+### Required Tools & Libraries
+* **Python 3** (3.10+ recommended)
+* **Python Packages:** `pandas`, `numpy`, `scipy`, `scikit-learn`, `nltk`, `matplotlib`, `seaborn`, `wordcloud`, `streamlit`
